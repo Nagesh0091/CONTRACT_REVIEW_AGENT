@@ -218,7 +218,7 @@ Each version ends with something that works and can be demonstrated.
 - [x] Repository, README, `.gitignore` and folder structure
 - [x] Multi-format loader: detect real file type, convert to PDF, load (PDF, DOCX, DOC, ODT, RTF, HTML, TXT)
 - [x] Clause-level parser with prompt-injection and hidden-text detection
-- [ ] Gold labels and scoring script for the 4 test contracts
+- [x] Gold labels and scoring script for the 4 test contracts
 
 ### Version 0.2: Core agents
 - [ ] Pydantic schemas for clauses and ratings
