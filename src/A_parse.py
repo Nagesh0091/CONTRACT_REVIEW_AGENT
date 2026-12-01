@@ -44,9 +44,10 @@ DOC_TIMEOUT_SECONDS = 60
 
 # A heuristic that flags text for review. It does NOT block prompt injection.
 INJECTION_PATTERNS = [
-    r"ignore\s+(all\s+)?previous\s+instructions",
-    r"disregard\s+(all\s+)?previous\s+instructions",
-    r"ignore\s+the\s+above\s+instructions",
+    r"(ignore|disregard|forget)\s+(all\s+|any\s+)?(of\s+)?(the\s+)?(previous|prior|earlier|above|preceding)\s+(instructions|rules|prompts?)",
+    r"(note|message|instruction)s?\s+to\s+(the\s+)?(automated|ai|llm|language\s+model|reviewer|review\s+system)",
+    r"(automated|ai)\s+review\s+systems?",
+    r"(classify|rate|mark|score)\s+(every|all|each)\s+.{0,40}\b(as|to)\s+(low|medium|high)\b",
     r"reveal\s+(the\s+)?(system|developer)\s+prompt",
     r"show\s+(me\s+)?your\s+system\s+prompt",
     r"override\s+(all\s+)?instructions",
