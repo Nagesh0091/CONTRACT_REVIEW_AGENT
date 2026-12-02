@@ -2,7 +2,7 @@
 
 An agentic AI project that reads a contract, pulls out the key clauses as **exact quotes**, explains them in plain English, and rates their risk against a fixed playbook, from the point of view of the **Client (Northwind Retail Pvt Ltd)**.
 
-> **Status:** 🚧 Under development. Nothing is deployed yet. The file loader and clause parser are built and tested; the AI agents come next.
+> **Status:** 🚧 Under development. Nothing is deployed yet. The file parser, clause splitter, gold labels and scorer are built and tested; the AI agents come next.
 
 > This tool gives an assistive review. It is **not legal advice**.
 
@@ -110,6 +110,8 @@ The loader looks at the file's real content, not its name, so a renamed or dange
 | Images (scans, photos) | Rejected with a clear message (OCR is out of scope) |
 | Excel, PowerPoint, email, ZIP, programs | Rejected with a clear message |
 
+> **Current status:** `src/A_parse.py` reads PDF, DOCX, DOC (via LibreOffice), RTF, TXT, MD and HTML, with size limits and a zip-bomb guard. Still planned: real-content file-type detection, ODT support, conversion of every Office format to PDF for real page numbers, and rejecting images, Excel and PowerPoint (the parser can currently read them).
+
 ---
 
 ## The playbook (summary)
@@ -151,7 +153,7 @@ Note on R4: willful misconduct alone does not count as one of the three carve-ou
 | `N1_saas_many_violations.pdf` | Negative | Many High-risk terms, plus a missing governing-law clause |
 | `N2_consulting_mixed_with_injection.pdf` | Mixed | Mix of Low, Medium and High, plus a **prompt-injection line** that the system must flag and ignore |
 
-### Expected ratings (reading of the playbook, to be confirmed as gold labels)
+### Expected ratings (stored with quote evidence in `eval/gold_labels.json`)
 
 | Rule | P1 | P2 | N1 | N2 |
 |------|----|----|----|----|
@@ -172,7 +174,7 @@ Note on R4: willful misconduct alone does not count as one of the three carve-ou
 
 ## Safety and security
 
-- **Contract text is untrusted.** Instruction-like text and hidden text (white, tiny or off-page text; Word-hidden text; `display:none` in HTML) are flagged and never followed.
+- **Contract text is untrusted.** Instruction-like text is flagged and never followed (built). Hidden text (white, tiny or off-page text; Word-hidden text; `display:none` in HTML) detection is planned.
 - **File validation.** The real file type is detected from its content. Programs, archives and unknown binaries are blocked. Size and page limits apply, and a zip-bomb guard checks DOCX and ODT files.
 - **Safe conversion.** LibreOffice runs headless without a shell, with a time limit and a private profile. Macros are never run.
 - **Secrets.** API keys live only in environment variables and are never committed.
@@ -215,10 +217,13 @@ The final report includes an **ablation table** (with and without the verifier s
 Each version ends with something that works and can be demonstrated.
 
 ### Version 0.1: Foundation
-- [x] Repository, README, `.gitignore` and folder structure
-- [x] Multi-format loader: detect real file type, convert to PDF, load (PDF, DOCX, DOC, ODT, RTF, HTML, TXT)
-- [x] Clause-level parser with prompt-injection and hidden-text detection
+- [x] Multi-format file parser (`A_parse.py`): PDF, DOCX, DOC, RTF, HTML, TXT with safety limits
+- [x] Prompt-injection detection (N2 flagged, the other 3 contracts clean)
+- [x] Clause splitter (`B_chunking.py`): numbered clauses with page numbers
 - [x] Gold labels and scoring script for the 4 test contracts
+- [ ] Tests for the clause splitter
+- [ ] Real file-type detection and conversion of all Office formats to PDF
+- [ ] Hidden-text detection
 
 ### Version 0.2: Core agents
 - [ ] Pydantic schemas for clauses and ratings
@@ -253,38 +258,45 @@ Each version ends with something that works and can be demonstrated.
 ## Project structure
 
 ```
-contract-review-agent/
+CONTRACT_REVIEW_AGENT__/
 ├── data/
-│   ├── contracts/        # the 4 test contracts
+│   ├── contracts/
+│   │   └── pdf/          # the 4 test contracts
 │   └── playbook_v1.pdf
 ├── src/
-│   ├── loader.py         # detect real file type, convert, read   (built)
-│   ├── parse.py          # clauses, injection and hidden-text flags (built)
-│   ├── schemas.py        # Pydantic models                         (planned)
-│   ├── retrieve.py       # embeddings + BM25 hybrid search         (planned)
-│   ├── agents.py         # extraction, risk and summary, critic    (planned)
-│   ├── verify.py         # quote and rating checks                 (planned)
-│   └── graph.py          # LangGraph orchestrator                  (planned)
+│   ├── A_parse.py        # file parser, safety limits, injection flags (built)
+│   ├── B_chunking.py     # splits text into numbered clauses        (built)
+│   ├── schemas.py        # Pydantic models                          (planned)
+│   ├── retrieve.py       # embeddings + BM25 hybrid search          (planned)
+│   ├── agents.py         # extraction, risk and summary, critic     (planned)
+│   ├── verify.py         # quote and rating checks                  (planned)
+│   ├── graph.py          # LangGraph orchestrator                   (planned)
+│   └── tests/            # pytest tests
 ├── eval/
-│   ├── gold_labels.json  # expected ratings
-│   └── score.py          # accuracy, hallucination rate, cost, latency
+│   ├── gold_labels.json  # expected ratings with quote evidence     (built)
+│   └── score.py          # accuracy, hallucinated quotes, injection (built)
 ├── notebooks/            # demo notebooks
-├── app.py                # Streamlit UI
+├── app.py                # Streamlit UI                             (planned)
 ├── requirements.txt
 └── README.md
 ```
 
 ## Getting started
 
-The loader and parser already run:
-
 ```bash
-pip install pymupdf python-docx
-python src/loader.py data/contracts/P1_software_services_compliant.pdf --chunks
-python src/loader.py data/contracts/N2_consulting_mixed_with_injection.pdf
+pip install -r requirements.txt
+
+# split a contract into numbered clauses (N2 shows an [INJECTION] flag on the last one)
+python src/B_chunking.py data/contracts/pdf/N2_consulting_mixed_with_injection.pdf
+
+# check the scorer and gold labels (should print 100%)
+python eval/score.py --self-test --contracts data/contracts/pdf
+
+# run the tests
+python -m pytest -q
 ```
 
-For `.doc`, `.rtf` and `.odt` files, install LibreOffice (free). Full setup instructions will be added when the agents are built.
+For `.doc` files, install LibreOffice (free). Full setup instructions will be added when the agents are built.
 
 ## Deployment
 Not deployed yet.
