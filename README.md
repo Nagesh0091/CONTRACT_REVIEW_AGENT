@@ -16,7 +16,7 @@ An agentic AI project that reads a contract, pulls out the key clauses as **exac
 | Week 2 | Sun, 13 Dec 2026 | Risk analysis, summaries, agent design, verification and retries | ⏳ Next |
 | Week 3 | Sun, 20 Dec 2026 | Safety checks, full evaluation, tracing, UI, report, demo and README | ⏳ Planned |
 
-The detailed task list is in [ROADMAP.md](ROADMAP.md).
+The detailed task list is in the [Roadmap](#roadmap) and in [ROADMAP.md](ROADMAP.md).
 
 ---
 
@@ -334,15 +334,49 @@ The final report will include an **ablation table** (with and without the verifi
 
 ## Roadmap
 
-The full task list, with checkboxes, is in [ROADMAP.md](ROADMAP.md). Progress is tracked from that file.
+The same task list is also kept in [ROADMAP.md](ROADMAP.md). Each week ends with something that works and can be demonstrated.
 
-| Week | Due | Tasks | Status |
-|---|---|---|---|
-| Week 1: Foundation | 6 Dec | 12 | ✅ Complete |
-| Week 2: Core agents | 13 Dec | 10 | ⏳ Next |
-| Week 3: Safety, evaluation and release | 20 Dec | 11 | ⏳ Planned |
+### Week 1: Foundation (due 6 Dec)
 
-Each week ends with something that works and can be demonstrated.
+- [x] Rule book converted to JSON and validated (51 boundary cases + 40 gold ratings)
+- [x] 10 questions, one per rule
+- [x] Secure multi-format file parser with safety limits
+- [x] Prompt-injection detection and quarantine (N2 flagged, the other 3 contracts clean)
+- [x] Clause splitter: numbered clauses with page numbers
+- [x] Hybrid retrieval (BM25 + vector, RRF) returning one chunk per rule
+- [x] Self-check extractor: validate, rerank, retry up to 3 times
+- [x] 40 synthetic contracts (20 positive, 20 negative) with the correct chunk marked per rule
+- [x] Retrieval evaluation: Recall@k, Precision@k, MRR
+- [x] Gold labels and scoring script for the 4 sample contracts
+- [x] API manager (key rotation, failover, resumable jobs) and admin dashboard
+- [x] Hardened upload filter (5 file families)
+
+### Week 2: Core agents (due 13 Dec)
+
+- [ ] Pydantic schemas for clauses and ratings
+- [ ] Extraction agent: exact quotes for the 6 clause types (one clause end to end first)
+- [ ] Quote verifier: code check that every quote exists in the contract
+- [ ] Risk analysis: compare the 10 extracted chunks with the rule book, rate each Low, Medium or High with a reason
+- [ ] Summary: 1 to 2 sentences per clause, adding nothing the quote does not say
+- [ ] Final verdict categories (pass, pass with small risk, moderate risk, high risk)
+- [ ] Missing-clause handling with playbook defaults
+- [ ] Agent design: number of agents, framework, model size, offline or online
+- [ ] Automatic verification: at least 3 retries with a counter, and escalation when the retries disagree
+- [ ] Run on the 40 synthetic contracts and fix errors
+
+### Week 3: Safety, evaluation and release (due 20 Dec)
+
+- [ ] Missing-point and unsupported-claim detection, highlighted in the report
+- [ ] Prompt-injection test on N2, including contracts stuffed with rule keywords
+- [ ] Hidden-text detection
+- [ ] Verification checks V1 to V10
+- [ ] Full evaluation: confusion matrix, hallucination rate, latency by model
+- [ ] Ablation table (with and without the verifier step)
+- [ ] LangSmith tracing
+- [ ] Streamlit UI with file upload
+- [ ] Final report
+- [ ] Demo video
+- [ ] Final README
 
 ## Week 1 follow-ups (not tracked)
 
