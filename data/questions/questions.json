@@ -1,0 +1,62 @@
+[
+  {
+    "id": "Q1",
+    "rule_id": "R1",
+    "question": "Can the Client terminate the agreement for convenience, and how many days' notice is required?",
+    "keyword_query": "terminate for convenience written notice days"
+  },
+  {
+    "id": "Q2",
+    "rule_id": "R2",
+    "question": "Does the agreement renew automatically, and how many days before the term ends must notice of non-renewal be given?",
+    "keyword_query": "renews automatically notice of non-renewal term"
+  },
+  {
+    "id": "Q3",
+    "rule_id": "R3",
+    "question": "What is the cap on each party's liability under the agreement?",
+    "keyword_query": "limitation of liability total liability shall not exceed fees months"
+  },
+  {
+    "id": "Q4",
+    "rule_id": "R4",
+    "question": "Which matters are excluded from, or not subject to, the limitation of liability?",
+    "keyword_query": "exceptions to limit does not apply gross negligence confidentiality indemnification"
+  },
+  {
+    "id": "Q5",
+    "rule_id": "R5",
+    "question": "Who must indemnify whom against third-party claims under the agreement?",
+    "keyword_query": "each party shall indemnify third-party claims"
+  },
+  {
+    "id": "Q6",
+    "rule_id": "R6",
+    "question": "Does the Supplier indemnify the Client against claims that the deliverables infringe intellectual property rights?",
+    "keyword_query": "indemnify deliverables infringe intellectual property rights"
+  },
+  {
+    "id": "Q7",
+    "rule_id": "R7",
+    "question": "Within how many days must the Client pay an invoice?",
+    "keyword_query": "pay invoice within days of receipt"
+  },
+  {
+    "id": "Q8",
+    "rule_id": "R8",
+    "question": "What interest is charged on overdue payments?",
+    "keyword_query": "overdue interest percent per month"
+  },
+  {
+    "id": "Q9",
+    "rule_id": "R9",
+    "question": "Is confidentiality mutual, and for how many years does it last after termination?",
+    "keyword_query": "confidential information years after termination each party"
+  },
+  {
+    "id": "Q10",
+    "rule_id": "R10",
+    "question": "Which jurisdiction's law governs the agreement?",
+    "keyword_query": "governed by the laws of jurisdiction courts"
+  }
+]

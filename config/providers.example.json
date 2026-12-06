@@ -1,0 +1,42 @@
+{
+  "settings": {
+    "failure_threshold": 2,
+    "circuit_base_cooldown": 30,
+    "circuit_max_cooldown": 900,
+    "monitor_interval": 20
+  },
+  "pools": {
+    "llm": [
+      {"name": "groq", "type": "openai_compatible", "priority": 1, "keys_env": ["GROQ_API_KEYS"],
+       "limits": {"rpm": 25, "rpd": 14000},
+       "options": {"base_url": "https://api.groq.com/openai/v1", "chat_model": "llama-3.3-70b-versatile"}},
+      {"name": "gemini", "type": "gemini", "priority": 2, "keys_env": ["GEMINI_API_KEYS"],
+       "limits": {"rpm": 10, "rpd": 250},
+       "options": {"chat_model": "gemini-2.0-flash"}},
+      {"name": "anthropic", "type": "anthropic", "priority": 3, "keys_env": ["ANTHROPIC_API_KEYS"],
+       "options": {"chat_model": "claude-haiku-5-5"}},
+      {"name": "openai", "type": "openai_compatible", "priority": 4, "keys_env": ["OPENAI_API_KEYS"],
+       "options": {"chat_model": "gpt-4o-mini"}},
+      {"name": "ollama_llm", "type": "ollama", "priority": 90, "timeout": 120,
+       "options": {"chat_model": "llama3.1:8b"}}
+    ],
+    "embeddings": [
+      {"name": "ollama_embed", "type": "ollama", "priority": 1,
+       "options": {"embedding_model": "nomic-embed-text"}},
+      {"name": "gemini_embed", "type": "gemini", "priority": 2, "keys_env": ["GEMINI_API_KEYS"],
+       "options": {"embedding_model": "text-embedding-004"}},
+      {"name": "openai_embed", "type": "openai_compatible", "priority": 3, "keys_env": ["OPENAI_API_KEYS"],
+       "options": {"embedding_model": "text-embedding-3-small"}},
+      {"name": "local_minilm", "type": "sentence_transformers_local", "priority": 90, "enabled": false,
+       "options": {"model": "sentence-transformers/all-MiniLM-L6-v2"}}
+    ],
+    "ocr": [
+      {"name": "tesseract", "type": "tesseract_local", "priority": 1},
+      {"name": "ocr_space", "type": "ocr_space", "priority": 2, "keys_env": ["OCRSPACE_API_KEYS"],
+       "limits": {"rpd": 400}}
+    ],
+    "document": [
+      {"name": "local_parser", "type": "local_parser", "priority": 1}
+    ]
+  }
+}
