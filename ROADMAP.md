@@ -20,7 +20,7 @@ Week 1 is complete; Weeks 2 and 3 are planned.
 
 ## Week 2: Core agents (due 13 Dec)
 
-- [ ] Pydantic schemas for clauses and ratings
+- [x] Pydantic schemas for clauses and ratings
 - [ ] Extraction agent: exact quotes for the 6 clause types (one clause end to end first)
 - [ ] Quote verifier: code check that every quote exists in the contract
 - [ ] Risk analysis: compare the 10 extracted chunks with the rule book, rate each Low, Medium or High with a reason
