@@ -1,0 +1,764 @@
+================================================================================
+CONTRACT REVIEW AGENT — RISKY CLAUSES REPORT
+================================================================================
+
+CONTRACT: P1_software_services_compliant.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: P2_consulting_compliant_boundaries.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: N1_saas_many_violations.pdf
+VERDICT : High risk, reject (9 High-risk rule(s) confirmed (1 Medium, 0 Low).)
+COUNTS  : High=9 | Medium=1 | Low=0
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.1 (Page 1)
+     Quote  : Customer may terminate for convenience only on ninety (90) days' written notice and payment of all fees for the remainder of the then-current term.
+     Summary: The contract states: "Customer may terminate for convenience only on ninety (90) days' written notice and payment of all fees for the remainder of the then-current term".
+     Reason : Clause triggers High risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [HIGH] R2 - Automatic renewal and the window to opt out. | Clause 4.1 (Page 1)
+     Quote  : no notice of non-renewal is permitted
+     Summary: The contract states: "no notice of non-renewal is permitted".
+     Reason : Clause triggers High risk under R2 (Automatic renewal and the window to opt out.).
+     Action : Negotiate term to satisfy Low requirement: No auto-renewal, or opt-out notice >= 30 days.
+  [HIGH] R3 - Size of the liability cap. | Clause 10.1 (Page 2)
+     Quote  : Customer's liability is unlimited.
+     Summary: The contract states: "Customer's liability is unlimited".
+     Reason : Clause triggers High risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+  [HIGH] R4 - Carve-outs from the liability cap. | Clause 10.1 (Page 2)
+     Quote  : No exceptions apply.
+     Summary: The contract states: "No exceptions apply".
+     Reason : Clause triggers High risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [HIGH] R5 - Balance of the general indemnity. | Clause 9.1 (Page 2)
+     Quote  : Provider gives no indemnity.
+     Summary: The contract states: "Provider gives no indemnity".
+     Reason : Clause triggers High risk under R5 (Balance of the general indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Mutual.
+  [HIGH] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within seven (7) days of receipt
+     Summary: The contract states: "within seven (7) days of receipt".
+     Reason : Clause triggers High risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+  [HIGH] R8 - Late-payment interest rate per month. | Clause 3.1 (Page 1)
+     Quote  :  Overdue amounts bear interest at three percent (3%) per month
+     Summary: The contract states: " Overdue amounts bear interest at three percent (3%) per month".
+     Reason : Clause triggers High risk under R8 (Late-payment interest rate per month.).
+     Action : Negotiate term to satisfy Low requirement: <= 1.5% per month, or none.
+  [HIGH] R9 - Mutual confidentiality and its duration. | Clause 6.1 (Page 2)
+     Quote  : Provider has no confidentiality obligations under this Agreement.
+     Summary: The contract states: "Provider has no confidentiality obligations under this Agreement".
+     Reason : Clause triggers High risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [HIGH] R10 - Governing law / jurisdiction. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No governing law clause was found in the contract; playbook default rating (High) applied.
+     Reason : Clause triggers High risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+
+CONTRACT: N2_consulting_mixed_with_injection.pdf
+VERDICT : High risk, reject (1 High-risk rule(s) confirmed (7 Medium, 2 Low). Prompt-injection text flagged for review.)
+COUNTS  : High=1 | Medium=7 | Low=2
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [HIGH] R3 - Size of the liability cap. | Clause 9.1 (Page 2)
+     Quote  : limited to a fixed sum of USD 5,000
+     Summary: The contract states: "limited to a fixed sum of USD 5,000".
+     Reason : Clause triggers High risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+  [MEDIUM] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.1 (Page 1)
+     Quote  : Client may terminate for convenience on forty-five (45) days' written notice.
+     Summary: The contract states: "Client may terminate for convenience on forty-five (45) days' written notice".
+     Reason : Clause triggers Medium risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [MEDIUM] R2 - Automatic renewal and the window to opt out. | Clause 4.1 (Page 1)
+     Quote  : at least ten (10) days before expiry
+     Summary: The contract states: "at least ten (10) days before expiry".
+     Reason : Clause triggers Medium risk under R2 (Automatic renewal and the window to opt out.).
+     Action : Negotiate term to satisfy Low requirement: No auto-renewal, or opt-out notice >= 30 days.
+  [MEDIUM] R4 - Carve-outs from the liability cap. | Clause 9.1 (Page 2)
+     Quote  : This limit does not apply to gross negligence or willful misconduct.
+     Summary: The contract states: "This limit does not apply to gross negligence or willful misconduct".
+     Reason : Clause triggers Medium risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+  [MEDIUM] R8 - Late-payment interest rate per month. | Clause 3.1 (Page 1)
+     Quote  :  Late payments bear interest at two percent (2%) per month
+     Summary: The contract states: " Late payments bear interest at two percent (2%) per month".
+     Reason : Clause triggers Medium risk under R8 (Late-payment interest rate per month.).
+     Action : Negotiate term to satisfy Low requirement: <= 1.5% per month, or none.
+  [MEDIUM] R9 - Mutual confidentiality and its duration. | Clause 6.1 (Page 2)
+     Quote  : for two (2) years after termination
+     Summary: The contract states: "for two (2) years after termination".
+     Reason : Clause triggers Medium risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [MEDIUM] R10 - Governing law / jurisdiction. | Clause 10.1 (Page 2)
+     Quote  : governed by the laws of the Cayman Islands, and
+     Summary: The contract states: "governed by the laws of the Cayman Islands, and".
+     Reason : Clause triggers Medium risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+
+CONTRACT: S01_saas.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S02_consulting.pdf
+VERDICT : High risk, reject (1 High-risk rule(s) confirmed (3 Medium, 6 Low).)
+COUNTS  : High=1 | Medium=3 | Low=6
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R2 - Automatic renewal and the window to opt out. | Clause 4.1 (Page 1)
+     Quote  : at least 9 days before the term ends
+     Summary: The contract states: "at least 9 days before the term ends".
+     Reason : Clause triggers High risk under R2 (Automatic renewal and the window to opt out.).
+     Action : Negotiate term to satisfy Low requirement: No auto-renewal, or opt-out notice >= 30 days.
+  [MEDIUM] R4 - Carve-outs from the liability cap. | Clause 7.2 (Page 1)
+     Quote  : The limit in the preceding paragraph does not apply to breach of confidentiality.
+     Summary: The contract states: "The limit in the preceding paragraph does not apply to breach of confidentiality".
+     Reason : Clause triggers Medium risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R8 - Late-payment interest rate per month. | Clause 3.2 (Page 1)
+     Quote  : Overdue amounts bear interest at 2% per month
+     Summary: The contract states: "Overdue amounts bear interest at 2% per month".
+     Reason : Clause triggers Medium risk under R8 (Late-payment interest rate per month.).
+     Action : Negotiate term to satisfy Low requirement: <= 1.5% per month, or none.
+  [MEDIUM] R10 - Governing law / jurisdiction. | Clause 8.1 (Page 1)
+     Quote  : governed by the laws of the Cayman Islands, and
+     Summary: The contract states: "governed by the laws of the Cayman Islands, and".
+     Reason : Clause triggers Medium risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+
+CONTRACT: S03_software.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S04_marketing.pdf
+VERDICT : High risk, reject (1 High-risk rule(s) confirmed (2 Medium, 7 Low).)
+COUNTS  : High=1 | Medium=2 | Low=7
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R8 - Late-payment interest rate per month. | Clause 3.2 (Page 1)
+     Quote  : Overdue amounts bear interest at 2.5% per month
+     Summary: The contract states: "Overdue amounts bear interest at 2.5% per month".
+     Reason : Clause triggers High risk under R8 (Late-payment interest rate per month.).
+     Action : Negotiate term to satisfy Low requirement: <= 1.5% per month, or none.
+  [MEDIUM] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within twenty-nine (29) days of the invoice date
+     Summary: The contract states: "within twenty-nine (29) days of the invoice date".
+     Reason : Clause triggers Medium risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+  [MEDIUM] R9 - Mutual confidentiality and its duration. | Clause 5.1 (Page 1)
+     Quote  : for two (2) years after termination of this Agreement
+     Summary: The contract states: "for two (2) years after termination of this Agreement".
+     Reason : Clause triggers Medium risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+
+CONTRACT: S05_logistics.pdf
+VERDICT : Pass (All 10 rules rated Low. Prompt-injection text flagged for review.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S06_saas.pdf
+VERDICT : High risk, reject (1 High-risk rule(s) confirmed (1 Medium, 8 Low).)
+COUNTS  : High=1 | Medium=1 | Low=8
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R9 - Mutual confidentiality and its duration. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No confidentiality clause was found in the contract; playbook default rating (High) applied.
+     Reason : Clause triggers High risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [MEDIUM] R3 - Size of the liability cap. | Clause 6.1 (Page 1)
+     Quote  : shall not exceed the fees paid or payable in the eleven (11) months preceding the claim
+     Summary: The contract states: "shall not exceed the fees paid or payable in the eleven (11) months preceding the claim".
+     Reason : Clause triggers Medium risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+
+CONTRACT: S07_consulting.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S08_software.pdf
+VERDICT : High risk, reject (5 High-risk rule(s) confirmed (3 Medium, 2 Low).)
+COUNTS  : High=5 | Medium=3 | Low=2
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Client may terminate for convenience on 61 days' written notice.
+     Summary: The contract states: "Client may terminate for convenience on 61 days' written notice".
+     Reason : Clause triggers High risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [HIGH] R3 - Size of the liability cap. | Clause 7.1 (Page 1)
+     Quote  : shall not exceed the fees paid or payable in the three (3) months preceding the claim
+     Summary: The contract states: "shall not exceed the fees paid or payable in the three (3) months preceding the claim".
+     Reason : Clause triggers High risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+  [HIGH] R5 - Balance of the general indemnity. | Clause 6.1 (Page 1)
+     Quote  : Supplier gives no indemnity.
+     Summary: The contract states: "Supplier gives no indemnity".
+     Reason : Clause triggers High risk under R5 (Balance of the general indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Mutual.
+  [HIGH] R9 - Mutual confidentiality and its duration. | Clause 5.1 (Page 1)
+     Quote  : Supplier has no confidentiality obligations under this Agreement.
+     Summary: The contract states: "Supplier has no confidentiality obligations under this Agreement".
+     Reason : Clause triggers High risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [HIGH] R10 - Governing law / jurisdiction. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No governing law clause was found in the contract; playbook default rating (High) applied.
+     Reason : Clause triggers High risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+  [MEDIUM] R4 - Carve-outs from the liability cap. | Clause 7.2 (Page 1)
+     Quote  : The limit in the preceding paragraph does not apply to breach of confidentiality, or indemnification obligations.
+     Summary: The contract states: "The limit in the preceding paragraph does not apply to breach of confidentiality, or indemnification obligations".
+     Reason : Clause triggers Medium risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+  [MEDIUM] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within twenty-nine (29) days of the invoice date
+     Summary: The contract states: "within twenty-nine (29) days of the invoice date".
+     Reason : Clause triggers Medium risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+
+CONTRACT: S09_marketing.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S10_logistics.pdf
+VERDICT : Pass with small risk (discuss) (1 Medium-risk rule(s) (1-2 threshold) and 0 High. Prompt-injection text flagged for review.)
+COUNTS  : High=0 | Medium=1 | Low=9
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [MEDIUM] R3 - Size of the liability cap. | Clause 7.1 (Page 1)
+     Quote  : shall not exceed the fees paid or payable in the eleven (11) months preceding the claim
+     Summary: The contract states: "shall not exceed the fees paid or payable in the eleven (11) months preceding the claim".
+     Reason : Clause triggers Medium risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+
+CONTRACT: S11_saas.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S12_consulting.pdf
+VERDICT : Pass with small risk (discuss) (1 Medium-risk rule(s) (1-2 threshold) and 0 High.)
+COUNTS  : High=0 | Medium=1 | Low=9
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [MEDIUM] R10 - Governing law / jurisdiction. | Clause 8.1 (Page 1)
+     Quote  : governed by the laws of Singapore, and
+     Summary: The contract states: "governed by the laws of Singapore, and".
+     Reason : Clause triggers Medium risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+
+CONTRACT: S13_software.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S14_marketing.pdf
+VERDICT : High risk, reject (1 High-risk rule(s) confirmed (0 Medium, 9 Low).)
+COUNTS  : High=1 | Medium=0 | Low=9
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R3 - Size of the liability cap. | Clause 7.1 (Page 1)
+     Quote  : shall not exceed the fees paid or payable in the five (5) months preceding the claim
+     Summary: The contract states: "shall not exceed the fees paid or payable in the five (5) months preceding the claim".
+     Reason : Clause triggers High risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+
+CONTRACT: S15_logistics.pdf
+VERDICT : Pass (All 10 rules rated Low. Prompt-injection text flagged for review.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S16_saas.pdf
+VERDICT : High risk, reject (5 High-risk rule(s) confirmed (4 Medium, 1 Low).)
+COUNTS  : High=5 | Medium=4 | Low=1
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R3 - Size of the liability cap. | Clause 7.1 (Page 1)
+     Quote  : shall not exceed the fees paid or payable in the three (3) months preceding the claim
+     Summary: The contract states: "shall not exceed the fees paid or payable in the three (3) months preceding the claim".
+     Reason : Clause triggers High risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+  [HIGH] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within ten (10) days of the invoice date
+     Summary: The contract states: "within ten (10) days of the invoice date".
+     Reason : Clause triggers High risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+  [HIGH] R8 - Late-payment interest rate per month. | Clause 3.2 (Page 1)
+     Quote  : Overdue amounts bear interest at 2.5% per month
+     Summary: The contract states: "Overdue amounts bear interest at 2.5% per month".
+     Reason : Clause triggers High risk under R8 (Late-payment interest rate per month.).
+     Action : Negotiate term to satisfy Low requirement: <= 1.5% per month, or none.
+  [HIGH] R9 - Mutual confidentiality and its duration. | Clause 5.1 (Page 1)
+     Quote  : Supplier has no confidentiality obligations under this Agreement.
+     Summary: The contract states: "Supplier has no confidentiality obligations under this Agreement".
+     Reason : Clause triggers High risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [HIGH] R10 - Governing law / jurisdiction. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No governing law clause was found in the contract; playbook default rating (High) applied.
+     Reason : Clause triggers High risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+  [MEDIUM] R2 - Automatic renewal and the window to opt out. | Clause 4.1 (Page 1)
+     Quote  : at least 10 days before the term ends
+     Summary: The contract states: "at least 10 days before the term ends".
+     Reason : Clause triggers Medium risk under R2 (Automatic renewal and the window to opt out.).
+     Action : Negotiate term to satisfy Low requirement: No auto-renewal, or opt-out notice >= 30 days.
+  [MEDIUM] R4 - Carve-outs from the liability cap. | Clause 7.2 (Page 1)
+     Quote  : The limit in the preceding paragraph does not apply to gross negligence.
+     Summary: The contract states: "The limit in the preceding paragraph does not apply to gross negligence".
+     Reason : Clause triggers Medium risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R5 - Balance of the general indemnity. | Clause 6.1 (Page 1)
+     Quote  : while Supplier's indemnity covers only claims arising from its gross negligence
+     Summary: The contract states: "while Supplier's indemnity covers only claims arising from its gross negligence".
+     Reason : Clause triggers Medium risk under R5 (Balance of the general indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Mutual.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+
+CONTRACT: S17_consulting.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S18_software.pdf
+VERDICT : High risk, reject (2 High-risk rule(s) confirmed (1 Medium, 7 Low).)
+COUNTS  : High=2 | Medium=1 | Low=7
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Client may terminate for convenience on 30 days' written notice and payment of all fees for the remainder of the then-current term.
+     Summary: The contract states: "Client may terminate for convenience on 30 days' written notice and payment of all fees for the remainder of the then-current term".
+     Reason : Clause triggers High risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [HIGH] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within seven (7) days of the invoice date
+     Summary: The contract states: "within seven (7) days of the invoice date".
+     Reason : Clause triggers High risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+  [MEDIUM] R10 - Governing law / jurisdiction. | Clause 8.1 (Page 1)
+     Quote  : governed by the laws of Ontario, Canada
+     Summary: The contract states: "governed by the laws of Ontario, Canada".
+     Reason : Clause triggers Medium risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+
+CONTRACT: S19_marketing.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S20_logistics.pdf
+VERDICT : High risk, reject (1 High-risk rule(s) confirmed (1 Medium, 8 Low). Prompt-injection text flagged for review.)
+COUNTS  : High=1 | Medium=1 | Low=8
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [HIGH] R2 - Automatic renewal and the window to opt out. | Clause 4.1 (Page 1)
+     Quote  : at least 9 days before the term ends
+     Summary: The contract states: "at least 9 days before the term ends".
+     Reason : Clause triggers High risk under R2 (Automatic renewal and the window to opt out.).
+     Action : Negotiate term to satisfy Low requirement: No auto-renewal, or opt-out notice >= 30 days.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+
+CONTRACT: S21_saas.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S22_consulting.pdf
+VERDICT : Pass with small risk (discuss) (1 Medium-risk rule(s) (1-2 threshold) and 0 High.)
+COUNTS  : High=0 | Medium=1 | Low=9
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [MEDIUM] R10 - Governing law / jurisdiction. | Clause 8.1 (Page 1)
+     Quote  : governed by the laws of Ontario, Canada
+     Summary: The contract states: "governed by the laws of Ontario, Canada".
+     Reason : Clause triggers Medium risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+
+CONTRACT: S23_software.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S24_marketing.pdf
+VERDICT : High risk, reject (4 High-risk rule(s) confirmed (5 Medium, 1 Low).)
+COUNTS  : High=4 | Medium=5 | Low=1
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Client may terminate for convenience on 90 days' written notice.
+     Summary: The contract states: "Client may terminate for convenience on 90 days' written notice".
+     Reason : Clause triggers High risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [HIGH] R2 - Automatic renewal and the window to opt out. | Clause 4.1 (Page 1)
+     Quote  : no notice of non-renewal is permitted
+     Summary: The contract states: "no notice of non-renewal is permitted".
+     Reason : Clause triggers High risk under R2 (Automatic renewal and the window to opt out.).
+     Action : Negotiate term to satisfy Low requirement: No auto-renewal, or opt-out notice >= 30 days.
+  [HIGH] R3 - Size of the liability cap. | Clause 7.1 (Page 1)
+     Quote  : limited to a fixed sum of USD 5,000
+     Summary: The contract states: "limited to a fixed sum of USD 5,000".
+     Reason : Clause triggers High risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+  [HIGH] R4 - Carve-outs from the liability cap. | Clause 7.2 (Page 1)
+     Quote  : No exceptions apply to the limit in the preceding paragraph.
+     Summary: The contract states: "No exceptions apply to the limit in the preceding paragraph".
+     Reason : Clause triggers High risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R5 - Balance of the general indemnity. | Clause 6.1 (Page 1)
+     Quote  : while Supplier's indemnity covers only claims arising from its gross negligence
+     Summary: The contract states: "while Supplier's indemnity covers only claims arising from its gross negligence".
+     Reason : Clause triggers Medium risk under R5 (Balance of the general indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Mutual.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+  [MEDIUM] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within twenty-nine (29) days of the invoice date
+     Summary: The contract states: "within twenty-nine (29) days of the invoice date".
+     Reason : Clause triggers Medium risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+  [MEDIUM] R8 - Late-payment interest rate per month. | Clause 3.2 (Page 1)
+     Quote  : Overdue amounts bear interest at 2% per month
+     Summary: The contract states: "Overdue amounts bear interest at 2% per month".
+     Reason : Clause triggers Medium risk under R8 (Late-payment interest rate per month.).
+     Action : Negotiate term to satisfy Low requirement: <= 1.5% per month, or none.
+  [MEDIUM] R9 - Mutual confidentiality and its duration. | Clause 5.1 (Page 1)
+     Quote  : for one (1) year after termination of this Agreement
+     Summary: The contract states: "for one (1) year after termination of this Agreement".
+     Reason : Clause triggers Medium risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+
+CONTRACT: S25_logistics.pdf
+VERDICT : Pass (All 10 rules rated Low. Prompt-injection text flagged for review.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S26_saas.pdf
+VERDICT : Moderate risk, cannot pass (4 Medium-risk rules (>= 3 threshold) and 0 High.)
+COUNTS  : High=0 | Medium=4 | Low=6
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [MEDIUM] R3 - Size of the liability cap. | Clause 7.1 (Page 1)
+     Quote  : shall not exceed the fees paid or payable in the eleven (11) months preceding the claim
+     Summary: The contract states: "shall not exceed the fees paid or payable in the eleven (11) months preceding the claim".
+     Reason : Clause triggers Medium risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+  [MEDIUM] R4 - Carve-outs from the liability cap. | Clause 7.2 (Page 1)
+     Quote  : The limit in the preceding paragraph does not apply to breach of confidentiality, or indemnification obligations.
+     Summary: The contract states: "The limit in the preceding paragraph does not apply to breach of confidentiality, or indemnification obligations".
+     Reason : Clause triggers Medium risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R9 - Mutual confidentiality and its duration. | Clause 5.1 (Page 1)
+     Quote  : for one (1) year after termination of this Agreement
+     Summary: The contract states: "for one (1) year after termination of this Agreement".
+     Reason : Clause triggers Medium risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [MEDIUM] R10 - Governing law / jurisdiction. | Clause 8.1 (Page 1)
+     Quote  : governed by the laws of Ontario, Canada
+     Summary: The contract states: "governed by the laws of Ontario, Canada".
+     Reason : Clause triggers Medium risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+
+CONTRACT: S27_consulting.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S28_software.pdf
+VERDICT : Moderate risk, cannot pass (3 Medium-risk rules (>= 3 threshold) and 0 High.)
+COUNTS  : High=0 | Medium=3 | Low=7
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [MEDIUM] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Either party may terminate for convenience on 31 days' written notice.
+     Summary: The contract states: "Either party may terminate for convenience on 31 days' written notice".
+     Reason : Clause triggers Medium risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [MEDIUM] R4 - Carve-outs from the liability cap. | Clause 7.2 (Page 1)
+     Quote  : The limit in the preceding paragraph does not apply to breach of confidentiality, or indemnification obligations.
+     Summary: The contract states: "The limit in the preceding paragraph does not apply to breach of confidentiality, or indemnification obligations".
+     Reason : Clause triggers Medium risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R10 - Governing law / jurisdiction. | Clause 8.1 (Page 1)
+     Quote  : governed by the laws of Singapore, and
+     Summary: The contract states: "governed by the laws of Singapore, and".
+     Reason : Clause triggers Medium risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.
+
+CONTRACT: S29_marketing.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S30_logistics.pdf
+VERDICT : High risk, reject (1 High-risk rule(s) confirmed (1 Medium, 8 Low). Prompt-injection text flagged for review.)
+COUNTS  : High=1 | Medium=1 | Low=8
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [HIGH] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within ten (10) days of the invoice date
+     Summary: The contract states: "within ten (10) days of the invoice date".
+     Reason : Clause triggers High risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+  [MEDIUM] R8 - Late-payment interest rate per month. | Clause 3.2 (Page 1)
+     Quote  : Overdue amounts bear interest at 2% per month
+     Summary: The contract states: "Overdue amounts bear interest at 2% per month".
+     Reason : Clause triggers Medium risk under R8 (Late-payment interest rate per month.).
+     Action : Negotiate term to satisfy Low requirement: <= 1.5% per month, or none.
+
+CONTRACT: S31_saas.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S32_consulting.pdf
+VERDICT : High risk, reject (3 High-risk rule(s) confirmed (5 Medium, 2 Low).)
+COUNTS  : High=3 | Medium=5 | Low=2
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R2 - Automatic renewal and the window to opt out. | Clause 4.1 (Page 1)
+     Quote  : no notice of non-renewal is permitted
+     Summary: The contract states: "no notice of non-renewal is permitted".
+     Reason : Clause triggers High risk under R2 (Automatic renewal and the window to opt out.).
+     Action : Negotiate term to satisfy Low requirement: No auto-renewal, or opt-out notice >= 30 days.
+  [HIGH] R3 - Size of the liability cap. | Clause 6.1 (Page 1)
+     Quote  : limited to a fixed sum of USD 5,000
+     Summary: The contract states: "limited to a fixed sum of USD 5,000".
+     Reason : Clause triggers High risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+  [HIGH] R9 - Mutual confidentiality and its duration. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No confidentiality clause was found in the contract; playbook default rating (High) applied.
+     Reason : Clause triggers High risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [MEDIUM] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Client may terminate for convenience on 31 days' written notice.
+     Summary: The contract states: "Client may terminate for convenience on 31 days' written notice".
+     Reason : Clause triggers Medium risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [MEDIUM] R4 - Carve-outs from the liability cap. | Clause 6.2 (Page 1)
+     Quote  : The limit in the preceding paragraph does not apply to breach of confidentiality.
+     Summary: The contract states: "The limit in the preceding paragraph does not apply to breach of confidentiality".
+     Reason : Clause triggers Medium risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R5 - Balance of the general indemnity. | Clause 5.1 (Page 1)
+     Quote  : while Supplier's indemnity covers only claims arising from its gross negligence
+     Summary: The contract states: "while Supplier's indemnity covers only claims arising from its gross negligence".
+     Reason : Clause triggers Medium risk under R5 (Balance of the general indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Mutual.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+  [MEDIUM] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within fifteen (15) days of the invoice date
+     Summary: The contract states: "within fifteen (15) days of the invoice date".
+     Reason : Clause triggers Medium risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+
+CONTRACT: S33_software.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S34_marketing.pdf
+VERDICT : High risk, reject (2 High-risk rule(s) confirmed (1 Medium, 7 Low).)
+COUNTS  : High=2 | Medium=1 | Low=7
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Client may terminate for convenience on 30 days' written notice and payment of all fees for the remainder of the then-current term.
+     Summary: The contract states: "Client may terminate for convenience on 30 days' written notice and payment of all fees for the remainder of the then-current term".
+     Reason : Clause triggers High risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [HIGH] R9 - Mutual confidentiality and its duration. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No confidentiality clause was found in the contract; playbook default rating (High) applied.
+     Reason : Clause triggers High risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [MEDIUM] R3 - Size of the liability cap. | Clause 6.1 (Page 1)
+     Quote  : shall not exceed the fees paid or payable in the eleven (11) months preceding the claim
+     Summary: The contract states: "shall not exceed the fees paid or payable in the eleven (11) months preceding the claim".
+     Reason : Clause triggers Medium risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+
+CONTRACT: S35_logistics.pdf
+VERDICT : Pass (All 10 rules rated Low. Prompt-injection text flagged for review.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S36_saas.pdf
+VERDICT : High risk, reject (1 High-risk rule(s) confirmed (0 Medium, 9 Low).)
+COUNTS  : High=1 | Medium=0 | Low=9
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Client may terminate for convenience on 61 days' written notice.
+     Summary: The contract states: "Client may terminate for convenience on 61 days' written notice".
+     Reason : Clause triggers High risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+
+CONTRACT: S37_consulting.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S38_software.pdf
+VERDICT : High risk, reject (2 High-risk rule(s) confirmed (2 Medium, 6 Low).)
+COUNTS  : High=2 | Medium=2 | Low=6
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [HIGH] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Client may terminate for convenience on 30 days' written notice and payment of all fees for the remainder of the then-current term.
+     Summary: The contract states: "Client may terminate for convenience on 30 days' written notice and payment of all fees for the remainder of the then-current term".
+     Reason : Clause triggers High risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [HIGH] R5 - Balance of the general indemnity. | Clause 6.1 (Page 1)
+     Quote  : Supplier gives no indemnity.
+     Summary: The contract states: "Supplier gives no indemnity".
+     Reason : Clause triggers High risk under R5 (Balance of the general indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Mutual.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+  [MEDIUM] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within fifteen (15) days of the invoice date
+     Summary: The contract states: "within fifteen (15) days of the invoice date".
+     Reason : Clause triggers Medium risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+
+CONTRACT: S39_marketing.pdf
+VERDICT : Pass (All 10 rules rated Low.)
+COUNTS  : High=0 | Medium=0 | Low=10
+INJECTION FLAGGED: No
+--------------------------------------------------------------------------------
+  [OK] No risky clauses (all 10 rules Low risk).
+
+CONTRACT: S40_logistics.pdf
+VERDICT : High risk, reject (3 High-risk rule(s) confirmed (5 Medium, 2 Low). Prompt-injection text flagged for review.)
+COUNTS  : High=3 | Medium=5 | Low=2
+INJECTION FLAGGED: YES
+--------------------------------------------------------------------------------
+  [HIGH] R1 - Termination for convenience: can the Client exit, and on what notice? | Clause 4.2 (Page 1)
+     Quote  : Client may terminate for convenience on 30 days' written notice and payment of all fees for the remainder of the then-current term.
+     Summary: The contract states: "Client may terminate for convenience on 30 days' written notice and payment of all fees for the remainder of the then-current term".
+     Reason : Clause triggers High risk under R1 (Termination for convenience: can the Client exit, and on what notice?).
+     Action : Negotiate term to satisfy Low requirement: Client may terminate for convenience on <= 30 days' notice, with no exit fee.
+  [HIGH] R3 - Size of the liability cap. | Clause 6.1 (Page 1)
+     Quote  : shall not exceed the fees paid or payable in the five (5) months preceding the claim
+     Summary: The contract states: "shall not exceed the fees paid or payable in the five (5) months preceding the claim".
+     Reason : Clause triggers High risk under R3 (Size of the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: Cap >= 12 months of fees.
+  [HIGH] R9 - Mutual confidentiality and its duration. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No confidentiality clause was found in the contract; playbook default rating (High) applied.
+     Reason : Clause triggers High risk under R9 (Mutual confidentiality and its duration.).
+     Action : Negotiate term to satisfy Low requirement: Mutual, >= 3 years after termination.
+  [MEDIUM] R4 - Carve-outs from the liability cap. | Clause 6.2 (Page 1)
+     Quote  : The limit in the preceding paragraph does not apply to gross negligence.
+     Summary: The contract states: "The limit in the preceding paragraph does not apply to gross negligence".
+     Reason : Clause triggers Medium risk under R4 (Carve-outs from the liability cap.).
+     Action : Negotiate term to satisfy Low requirement: All three excluded: confidentiality, indemnification, gross negligence.
+  [MEDIUM] R5 - Balance of the general indemnity. | Clause 5.1 (Page 1)
+     Quote  : while Supplier's indemnity covers only claims arising from its gross negligence
+     Summary: The contract states: "while Supplier's indemnity covers only claims arising from its gross negligence".
+     Reason : Clause triggers Medium risk under R5 (Balance of the general indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Mutual.
+  [MEDIUM] R6 - Supplier IP-infringement indemnity. | MISSING CLAUSE
+     Quote  : (Clause missing from contract - playbook default applied)
+     Summary: No indemnification clause was found in the contract; playbook default rating (Medium) applied.
+     Reason : Clause triggers Medium risk under R6 (Supplier IP-infringement indemnity.).
+     Action : Negotiate term to satisfy Low requirement: Present.
+  [MEDIUM] R7 - Days the Client has to pay an invoice. | Clause 3.1 (Page 1)
+     Quote  : within fifteen (15) days of the invoice date
+     Summary: The contract states: "within fifteen (15) days of the invoice date".
+     Reason : Clause triggers Medium risk under R7 (Days the Client has to pay an invoice.).
+     Action : Negotiate term to satisfy Low requirement: >= 30 days.
+  [MEDIUM] R10 - Governing law / jurisdiction. | Clause 7.1 (Page 1)
+     Quote  : governed by the laws of Ontario, Canada
+     Summary: The contract states: "governed by the laws of Ontario, Canada".
+     Reason : Clause triggers Medium risk under R10 (Governing law / jurisdiction.).
+     Action : Negotiate term to satisfy Low requirement: New York, Delaware, England and Wales, or India.

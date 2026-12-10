@@ -224,3 +224,15 @@ def test_optimizer_reduces_llm_calls_and_hits_cache(monkeypatch, tmp_path):
     recs = recommend_model_order(router)
     assert set(recs) == {"primary", "judge_1", "judge_2"}
     assert recs["primary"][0]["status"] == "healthy"
+
+
+def test_risk_report_highlights_risky_clauses(tmp_path):
+    from J_eval_week2_and_analysis.J4_risk_report import generate_risk_report
+
+    reports = generate_risk_report("real", live=False, out_dir=tmp_path)
+    assert len(reports) == 4
+    assert (tmp_path / "RISKY_CLAUSES_REPORT.md").exists()
+    assert (tmp_path / "RISKY_CLAUSES_REPORT.txt").exists()
+    txt = (tmp_path / "RISKY_CLAUSES_REPORT.txt").read_text(encoding="utf-8")
+    assert "N1_saas_many_violations.pdf" in txt and "[HIGH] R1" in txt
+    assert "P1_software_services_compliant.pdf" in txt and "No risky clauses" in txt

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contract Review Agent — Architecture Diagram</title>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --warning: #d97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #1e293b;
+        --card-border: #334155;
+        --border: #475569;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #334155;
+        --secondary-foreground: #e2e8f0;
+        --warning: #f59e0b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 20px; margin: 0; font-weight: 650; }
+    .subtitle { font-size: 12px; color: var(--muted-foreground); margin: 4px 0 0; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) { .grid-5, .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      text-align: left; padding: 14px; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--card); color: var(--foreground); cursor: pointer; transition: border-color 0.15s;
+    }
+    .card:hover { border-color: var(--primary); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+      background: var(--secondary); color: var(--secondary-foreground);
+    }
+    .muted { font-size: 12px; color: var(--muted-foreground); }
+    .card-title { font-size: 14px; font-weight: 650; margin-bottom: 6px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .panel { display: none; flex-direction: column; gap: 14px; }
+    .panel.active { display: flex; }
+    .svg-wrap {
+      border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--card); padding: 16px; overflow-x: auto;
+    }
+    .detail-box {
+      border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--card); padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+    .chip {
+      font-size: 12px; padding: 3px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--content);
+    }
+    ul { margin: 8px 0; padding-left: 16px; font-size: 12px; color: var(--muted-foreground); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Contract Review Agent — Architecture</h1>
+        <p class="subtitle">Weeks 1 &amp; 2 Complete · Clean linear flow (no crossed wires) · Click any box to inspect files &amp; data flow</p>
+      </div>
+      <div class="tabs">
+        <button data-tab="pipeline" class="tab-btn active">1. End-to-End Pipeline</button>
+        <button data-tab="layers" class="tab-btn">2. 3-Layer LLM &amp; Judges</button>
+        <button data-tab="segments" class="tab-btn">3. A–M Folder Map</button>
+      </div>
+    </div>
+
+    <section id="tab-pipeline" class="panel active">
+      <div class="grid-5">
+        <button onclick="selectNode('s1')" class="card">
+          <div class="card-top"><span class="badge">Step 1</span><span class="muted">A_ &amp; B_</span></div>
+          <div class="card-title">Ingest &amp; Split</div>
+          <div class="muted">Validate upload, parse PDF/Office/OCR, split numbered clauses, quarantine injection.</div>
+        </button>
+        <button onclick="selectNode('s2')" class="card">
+          <div class="card-top"><span class="badge">Step 2</span><span class="muted">C_ &amp; D_</span></div>
+          <div class="card-title">Retrieve 10 Clauses</div>
+          <div class="muted">Match rules R1–R10 using BM25 + vectors (RRF) &amp; self-check extractor (3 retries).</div>
+        </button>
+        <button onclick="selectNode('s3')" class="card">
+          <div class="card-top"><span class="badge">Step 3</span><span class="muted">G_ &amp; H_</span></div>
+          <div class="card-title">3-Layer Rate &amp; Verify</div>
+          <div class="muted">Layer 1 extracts quote + rates risk → Code Verifier → Judge 1 → Judge 2.</div>
+        </button>
+        <button onclick="selectNode('s4')" class="card">
+          <div class="card-top"><span class="badge">Step 4</span><span class="muted">I_</span></div>
+          <div class="card-title">Optimize &amp; Verdict</div>
+          <div class="muted">SHA-256 clause cache, selective escalation, General Rule 4 defaults &amp; 4-tier verdict.</div>
+        </button>
+        <button onclick="selectNode('s5')" class="card">
+          <div class="card-top"><span class="badge">Step 5</span><span class="muted">F_ &amp; J_</span></div>
+          <div class="card-title">Evaluate &amp; Compare</div>
+          <div class="muted">Week 1 retrieval metrics + Week 2 Expected-vs-Predicted clause report.</div>
+        </button>
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 920 190" style="width:100%; min-width:680px; height:auto;">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+            </marker>
+          </defs>
+          <rect x="10" y="25" width="150" height="62" rx="10" fill="var(--content)" stroke="var(--border)" />
+          <text x="85" y="49" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. Parse &amp; Split</text>
+          <text x="85" y="68" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">A1, A2, B1, B2</text>
+
+          <line x1="160" y1="56" x2="195" y2="56" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+          <rect x="197" y="25" width="160" height="62" rx="10" fill="var(--content)" stroke="var(--border)" />
+          <text x="277" y="49" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. Retrieve 10 Rules</text>
+          <text x="277" y="68" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">C1, D1, D2 (3 tries)</text>
+
+          <line x1="357" y1="56" x2="392" y2="56" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+          <rect x="394" y="25" width="175" height="62" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8" />
+          <text x="481" y="49" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">3. Rate + Code Check</text>
+          <text x="481" y="68" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">H3 Primary + H2 Verify</text>
+
+          <line x1="569" y1="56" x2="604" y2="56" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+          <rect x="606" y="25" width="145" height="62" rx="10" fill="var(--content)" stroke="var(--border)" />
+          <text x="678" y="49" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">4. Final Verdict</text>
+          <text x="678" y="68" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">I2 + I3 Optimizer</text>
+
+          <line x1="751" y1="56" x2="786" y2="56" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+          <rect x="788" y="25" width="122" height="62" rx="10" fill="var(--content)" stroke="var(--border)" />
+          <text x="849" y="49" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">5. Evaluation</text>
+          <text x="849" y="68" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">F1/F2 + J1/J3</text>
+
+          <line x1="481" y1="87" x2="481" y2="118" stroke="var(--warning)" stroke-width="1.5" marker-end="url(#arrow)" />
+          <rect x="275" y="120" width="415" height="54" rx="10" fill="var(--content)" stroke="var(--border)" />
+          <text x="482" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Escalation &amp; Failover Spine (G1 + G2 + H3)</text>
+          <text x="482" y="161" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Primary list → Judge 1 list → Judge 2 list → Human review</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="tab-layers" class="panel">
+      <div class="grid-3">
+        <button onclick="selectNode('l1')" class="card">
+          <div class="card-top"><span class="badge">Layer 1 · Primary</span><span class="muted">Worker Tier</span></div>
+          <div class="card-title">Quote, Facts, Rating &amp; Summary</div>
+          <ul class="mono">
+            <li>1. groq: llama-3.1-8b-instant</li>
+            <li>2. gemini: gemini-2.0-flash-lite</li>
+            <li>3. openai: gpt-4.1-mini</li>
+            <li>4. anthropic: claude-3-5-haiku-latest</li>
+            <li>90. ollama: llama3.1:8b (local)</li>
+          </ul>
+          <div class="muted">Checked by <span class="mono">H2_verify.py</span> (up to 3 retries).</div>
+        </button>
+
+        <button onclick="selectNode('l2')" class="card">
+          <div class="card-top"><span class="badge">Layer 2 · Judge 1</span><span class="muted">1 Tier Higher</span></div>
+          <div class="card-title">Audits Layer 1 Output</div>
+          <ul class="mono">
+            <li>1. groq: llama-3.3-70b-versatile</li>
+            <li>2. gemini: gemini-2.5-flash</li>
+            <li>3. openai: gpt-4.1</li>
+            <li>4. anthropic: claude-sonnet-4-20250514</li>
+            <li>90. ollama: qwen2.5:14b (local)</li>
+          </ul>
+          <div class="muted">Audits Medium/High, verify failures, retries &amp; injections.</div>
+        </button>
+
+        <button onclick="selectNode('l3')" class="card">
+          <div class="card-top"><span class="badge">Layer 3 · Judge 2</span><span class="muted">Supreme Tier</span></div>
+          <div class="card-title">Resolves Disputes &amp; High Risk</div>
+          <ul class="mono">
+            <li>1. anthropic: claude-opus-4-1-20250805</li>
+            <li>2. gemini: gemini-2.5-pro</li>
+            <li>3. openai: o3</li>
+            <li>4. groq: openai/gpt-oss-120b</li>
+            <li>90. ollama: qwen2.5:32b (local)</li>
+          </ul>
+          <div class="muted">Flags <span class="mono">needs_human_review</span> if 3-way split persists.</div>
+        </button>
+      </div>
+
+      <div class="detail-box">
+        <div class="card-title">How failover keeps the operation running inside every layer (G2_model_router.py + G1_api_manager)</div>
+        <div class="muted">1) API errors (401/403 Auth, Quota, 429 Rate Limit, Timeout, 5xx, BadRequest) rotate keys and fail over to the next model in that layer's list.</div>
+        <div class="muted">2) Invalid JSON or Pydantic schema mismatch automatically excludes that model for the call and tries the next model in the same layer's list.</div>
+        <div class="muted">3) If an entire layer has zero available providers, <span class="mono">JobRunner</span> parks the job at that exact stage (<span class="mono">waiting_for_provider</span>) and resumes later.</div>
+      </div>
+    </section>
+
+    <section id="tab-segments" class="panel">
+      <div class="grid-3" id="seg-grid"></div>
+    </section>
+
+    <div class="detail-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <strong id="detail-title" style="font-size:14px;">Select any step or layer above to inspect details</strong>
+        <span id="detail-badge" class="muted mono">Ready</span>
+      </div>
+      <div id="detail-desc" class="muted">Each stage is isolated, typed with Pydantic, and backed by automated tests in M_tests/.</div>
+      <div id="detail-files" class="chips"></div>
+    </div>
+  </div>
+
+  <script>
+    const DETAILS = {
+      s1: {
+        title: "Step 1 — Security, Multi-Format Parsing & Clause Chunking",
+        badge: "A_parsing + B_chunking",
+        desc: "Validates real file headers (PDF, DOC/DOCX, PPT/PPTX, PNG/JPG), strips invisible/injection patterns, splits numbered clauses with page spans, and quarantines injected clauses out of the search index.",
+        files: ["A_parsing/A1_security.py", "A_parsing/A2_file_parser.py", "B_chunking/B1_chunking.py", "B_chunking/B2_ingest.py"]
+      },
+      s2: {
+        title: "Step 2 — Playbook Rulebook & Hybrid Retrieval",
+        badge: "C_rulebook + D_retrieval_and_extraction",
+        desc: "Loads the 10 rules (R1–R10) and deterministic rating math from rulebook.json, then runs BM25 + vector search (fused via Reciprocal Rank Fusion) with a 3-attempt rerank/validation retry loop.",
+        files: ["C_rulebook/C1_rulebook.py", "data/rulebook/rulebook.json", "D_retrieval_and_extraction/D1_retrieval.py", "D_retrieval_and_extraction/D2_extraction.py"]
+      },
+      s3: {
+        title: "Step 3 — 3-Layer LLM Rating, Deterministic Verifier & Judge Escalation",
+        badge: "G_api_and_model_routing + H_verification_and_agents",
+        desc: "ExtractionAgent extracts exact quotes; PrimaryRiskAgent (Layer 1) rates risk & writes 1–2 sentence summaries; H2_verify checks verbatim quotes, summary grounding, and rulebook math (retrying up to 3x); Judge 1 (Layer 2) and Judge 2 (Layer 3) resolve issues and High-risk rejections.",
+        files: ["config/week2_models.json", "G_api_and_model_routing/G2_model_router.py", "H_verification_and_agents/H1_schemas.py", "H_verification_and_agents/H2_verify.py", "H_verification_and_agents/H3_agents.py"]
+      },
+      s4: {
+        title: "Step 4 — Resumable Pipeline, Optimization & Final Verdict",
+        badge: "I_pipeline_and_optimization",
+        desc: "Checkpoints every stage into SQLite JobRunner, applies SHA-256 clause caching and selective judge escalation (cutting Judge 2 escalation from 93.6% to 25.7%), applies General Rule 4 missing defaults, and outputs one of 4 verdicts.",
+        files: ["I_pipeline_and_optimization/I1_pipeline_week1.py", "I_pipeline_and_optimization/I2_pipeline_week2.py", "I_pipeline_and_optimization/I3_optimizer.py", "I_pipeline_and_optimization/I6_run_week2.py"]
+      },
+      s5: {
+        title: "Step 5 — Week 1 Retrieval Eval & Week 2 Expected-vs-Predicted Analysis",
+        badge: "F_eval_week1 + J_eval_week2_and_analysis",
+        desc: "Week 1 scores Recall@k/Precision@k/MRR and quote hallucinations. Week 2 compares every clause (R1–R10 across 4 real + 40 synthetic contracts) expected vs predicted across Primary -> Judge 1 -> Judge 2 -> Final.",
+        files: ["F_eval_week1/F1_score.py", "F_eval_week1/F2_eval_retrieval.py", "J_eval_week2_and_analysis/J1_clause_analysis.py", "J_eval_week2_and_analysis/J3_eval_week2.py", "reports/clause_expected_vs_predicted.md"]
+      },
+      l1: {
+        title: "Layer 1 (Primary Model List) — Fast Extraction & Initial Risk",
+        badge: "config/week2_models.json -> primary",
+        desc: "Runs fast, lower-cost models first (Groq 8B -> Gemini Flash-Lite -> GPT-4.1-mini -> Claude Haiku 3.5 -> local Ollama Llama 3.1 8B). Every output must pass H2_verify.",
+        files: ["config/week2_models.json", "G_api_and_model_routing/G2_model_router.py", "H_verification_and_agents/H3_agents.py"]
+      },
+      l2: {
+        title: "Layer 2 (1st Judge Model List) — One Version/Tier Higher",
+        badge: "config/week2_models.json -> judge_1",
+        desc: "Audits Layer 1 using stronger models (Llama 3.3 70B -> Gemini 2.5 Flash -> GPT-4.1 -> Claude Sonnet 4 -> local Qwen2.5 14B) to catch boundary errors, prompt injection tricks, or ungrounded summaries.",
+        files: ["config/week2_models.json", "H_verification_and_agents/H3_agents.py", "I_pipeline_and_optimization/I2_pipeline_week2.py"]
+      },
+      l3: {
+        title: "Layer 3 (2nd Judge Model List) — Highest Frontier/Reasoning Tier",
+        badge: "config/week2_models.json -> judge_2",
+        desc: "Adjudicates disagreements, High-risk rejections, retry disagreements, and ambiguity using top-tier models (Claude Opus 4.1 -> Gemini 2.5 Pro -> OpenAI o3 -> GPT-OSS 120B -> local Qwen2.5 32B).",
+        files: ["config/week2_models.json", "H_verification_and_agents/H3_agents.py", "I_pipeline_and_optimization/I2_pipeline_week2.py"]
+      }
+    };
+
+    const SEGMENTS = [
+      ["A_parsing", "A1_security, A2_file_parser, A3_pdf_writer, A4_rebuild_sample_pdfs"],
+      ["B_chunking", "B1_chunking, B2_ingest, B3_build_index"],
+      ["C_rulebook", "C1_rulebook, C2_validate_rulebook, C3_make_questions"],
+      ["D_retrieval_and_extraction", "D1_retrieval, D2_extraction"],
+      ["E_synthetic", "E1_synthetic_contracts, E2_make_synthetic"],
+      ["F_eval_week1", "F1_score, F2_eval_retrieval, F3_gold_labels.json, F4_synthetic_gold.json"],
+      ["G_api_and_model_routing", "G1_api_manager/, G2_model_router, G3_manage_keys, G4_check_providers"],
+      ["H_verification_and_agents", "H1_schemas, H2_verify, H3_agents"],
+      ["I_pipeline_and_optimization", "I1_pipeline_week1, I2_pipeline_week2, I3_optimizer, I4..I6 runners"],
+      ["J_eval_week2_and_analysis", "J1_clause_analysis, J2_analyze_clauses, J3_eval_week2"],
+      ["K_app", "K1_admin_dashboard.py (Streamlit)"],
+      ["L_docs", "L1_week1_notes.md, L2_week2_notes.md, L3_architecture_diagram.html"],
+      ["M_tests", "conftest.py, M01_fakes .. M13_test_week2_pipeline_and_analysis (183 tests)"]
+    ];
+
+    const segGrid = document.getElementById("seg-grid");
+    SEGMENTS.forEach(([name, files]) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.cursor = "default";
+      card.innerHTML = `<div class="mono" style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:4px;">${name}/</div>
+                        <div class="muted">${files}</div>`;
+      segGrid.appendChild(card);
+    });
+
+    function selectNode(id) {
+      const d = DETAILS[id];
+      if (!d) return;
+      document.getElementById("detail-title").textContent = d.title;
+      document.getElementById("detail-badge").textContent = d.badge;
+      document.getElementById("detail-desc").textContent = d.desc;
+      document.getElementById("detail-files").innerHTML = d.files.map(f => `<span class="chip mono">${f}</span>`).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        document.getElementById("tab-" + target).classList.add("active");
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    selectNode("s3");
+  </script>
+</body>
+</html>
