@@ -1,0 +1,150 @@
+{
+  "dataset": "all",
+  "local": true,
+  "benchmarks": {
+    "primary_only": {
+      "policy": "primary_only",
+      "use_cache": false,
+      "contracts_evaluated": 44,
+      "total_clauses": 440,
+      "rating_accuracy": 1.0,
+      "primary_only_accuracy": 1.0,
+      "clause_retrieval_accuracy": 1.0,
+      "quote_grounding_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "missing_clause_recall": 1.0,
+      "injection_detection_accuracy": 1.0,
+      "verdict_accuracy": 1.0,
+      "escalation_rate": 0.0,
+      "llm_calls": 0,
+      "cache_hits": 0,
+      "failovers": 0,
+      "wall_time_ms": 3803.92,
+      "per_rule_accuracy": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R3": 1.0,
+        "R4": 1.0,
+        "R5": 1.0,
+        "R6": 1.0,
+        "R7": 1.0,
+        "R8": 1.0,
+        "R9": 1.0,
+        "R10": 1.0
+      },
+      "confusion_matrix": {
+        "Low": {
+          "Low": 345,
+          "Medium": 0,
+          "High": 0
+        },
+        "Medium": {
+          "Low": 0,
+          "Medium": 52,
+          "High": 0
+        },
+        "High": {
+          "Low": 0,
+          "Medium": 0,
+          "High": 43
+        }
+      }
+    },
+    "always_all_3": {
+      "policy": "always_all_3",
+      "use_cache": false,
+      "contracts_evaluated": 44,
+      "total_clauses": 440,
+      "rating_accuracy": 1.0,
+      "primary_only_accuracy": 1.0,
+      "clause_retrieval_accuracy": 1.0,
+      "quote_grounding_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "missing_clause_recall": 1.0,
+      "injection_detection_accuracy": 1.0,
+      "verdict_accuracy": 1.0,
+      "escalation_rate": 0.9364,
+      "llm_calls": 0,
+      "cache_hits": 0,
+      "failovers": 0,
+      "wall_time_ms": 1647.07,
+      "per_rule_accuracy": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R3": 1.0,
+        "R4": 1.0,
+        "R5": 1.0,
+        "R6": 1.0,
+        "R7": 1.0,
+        "R8": 1.0,
+        "R9": 1.0,
+        "R10": 1.0
+      },
+      "confusion_matrix": {
+        "Low": {
+          "Low": 345,
+          "Medium": 0,
+          "High": 0
+        },
+        "Medium": {
+          "Low": 0,
+          "Medium": 52,
+          "High": 0
+        },
+        "High": {
+          "Low": 0,
+          "Medium": 0,
+          "High": 43
+        }
+      }
+    },
+    "optimized": {
+      "policy": "optimized",
+      "use_cache": true,
+      "contracts_evaluated": 44,
+      "total_clauses": 440,
+      "rating_accuracy": 1.0,
+      "primary_only_accuracy": 1.0,
+      "clause_retrieval_accuracy": 1.0,
+      "quote_grounding_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "missing_clause_recall": 1.0,
+      "injection_detection_accuracy": 1.0,
+      "verdict_accuracy": 1.0,
+      "escalation_rate": 0.2568,
+      "llm_calls": 0,
+      "cache_hits": 0,
+      "failovers": 0,
+      "wall_time_ms": 1309.1,
+      "per_rule_accuracy": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R3": 1.0,
+        "R4": 1.0,
+        "R5": 1.0,
+        "R6": 1.0,
+        "R7": 1.0,
+        "R8": 1.0,
+        "R9": 1.0,
+        "R10": 1.0
+      },
+      "confusion_matrix": {
+        "Low": {
+          "Low": 345,
+          "Medium": 0,
+          "High": 0
+        },
+        "Medium": {
+          "Low": 0,
+          "Medium": 52,
+          "High": 0
+        },
+        "High": {
+          "Low": 0,
+          "Medium": 0,
+          "High": 43
+        }
+      }
+    }
+  }
+}

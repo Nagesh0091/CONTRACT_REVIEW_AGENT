@@ -1,2 +1,2 @@
 project-excludes = [".venv"]
-search-path = ["src", "src/L_tests", "C_eval", "."]
+search-path = [".", "M_tests"]

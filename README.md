@@ -2,7 +2,7 @@
 
 An agentic AI project that reads a contract, pulls out the key clauses as **exact quotes**, explains them in plain English, and rates their risk against a fixed playbook, from the point of view of the **Client (Northwind Retail Pvt Ltd)**.
 
-> **Status:** 🚧 Under development. Nothing is deployed yet. **Week 1 of 3 is complete**: rule book as JSON, 10 questions, secure file parsing, clause chunking, hybrid retrieval with a self-check extractor, 40 synthetic contracts and retrieval metrics. A provider-agnostic API manager and a hardened upload filter were also built. The LLM agents, verifier, orchestrator, UI and full evaluation are **not built yet** (Weeks 2 and 3).
+> **Status:** 🚧 Under development. **Weeks 1 and 2 of 3 are complete**: rule book as JSON, 10 questions, secure file parsing, clause chunking, hybrid retrieval, 40 synthetic contracts, provider-agnostic API manager, 3-layer model failover router (`primary` → `judge_1` → `judge_2`), Pydantic schemas, deterministic code verifier, retry/escalation agents, expected-vs-predicted clause analyzer, and optimizer. Week 3 (hidden-text detection, V1–V10 checks, LangSmith tracing, user-facing Streamlit UI, final report) is **planned next**.
 
 > This tool gives an assistive review. It is **not legal advice**.
 
@@ -13,7 +13,7 @@ An agentic AI project that reads a contract, pulls out the key clauses as **exac
 | Week | Due | Focus | Status |
 |---|---|---|---|
 | Week 1 | Sun, 6 Dec 2026 | Rule book to JSON, RAG extraction of 10 chunks, retrieval evaluation | ✅ Done |
-| Week 2 | Sun, 13 Dec 2026 | Risk analysis, summaries, agent design, verification and retries | ⏳ Next |
+| Week 2 | Sun, 13 Dec 2026 | 3-layer LLM/Judge risk analysis, verifier, retries, clause analysis, optimization | ✅ Done |
 | Week 3 | Sun, 20 Dec 2026 | Safety checks, full evaluation, tracing, UI, report, demo and README | ⏳ Planned |
 
 The detailed task list is in the [Roadmap](#roadmap) and in [ROADMAP.md](ROADMAP.md).
@@ -48,7 +48,7 @@ flowchart TD
     G -->|Still failing| H
 ```
 
-> Built so far: the validate, parse, chunk and retrieval stages, plus a self-check extractor that retrieves one chunk per rule, validates it, reranks and retries up to 3 times. The LLM agents and the verifier in this loop are planned.
+> Built across Weeks 1 & 2: upload validation, parsing, chunking, hybrid retrieval, exact-quote extraction, 3-layer LLM + Judge hierarchy (`primary` → `judge_1` → `judge_2`), deterministic code verification with ≥3 retries, escalation, expected-vs-predicted clause analysis, and caching/selective-escalation optimization.
 
 ---
 
@@ -65,16 +65,14 @@ flowchart TD
 
 **The 6 clause types:** termination and renewal, limitation of liability, indemnification, payment terms, confidentiality, governing law.
 
-### Final verdict (design, to be finalised in Week 2)
+### Final verdict (implemented in Week 2)
 
-The result is richer than pass or fail. The exact thresholds will be justified when built.
-
-| Verdict | Possible trigger |
+| Verdict | Trigger |
 |---|---|
-| Pass | All 10 rules Low |
-| Pass with small risk (discuss) | Only a few Mediums, no High |
-| Moderate risk, cannot pass | Several Mediums |
-| High risk, reject | Any High, confirmed after the retries |
+| Pass | All 10 rules Low (0 High, 0 Medium) |
+| Pass with small risk (discuss) | 1 to 2 Medium rules, 0 High |
+| Moderate risk, cannot pass | 3 or more Medium rules, 0 High |
+| High risk, reject | Any High rule, confirmed after retries and judges |
 
 ## Scope
 
@@ -122,16 +120,14 @@ The framework (LangGraph, CrewAI, AutoGen or plain Python) and the number of age
 
 | Component | Responsibility | Status |
 |---|---|---|
-| Loader and upload filter | Checks the real file type, converts Office files to PDF, reads the pages | Built |
-| Parser | Splits text into numbered clauses; flags injection | Built |
-| Retrieval | Hybrid search (BM25 + vector, fused with RRF) finds candidate chunks per rule | Built |
-| Self-check extractor | One chunk per rule, validate, rerank, retry up to 3 times | Built |
-| API manager | Rotates keys, fails over between providers, tracks health, resumes jobs | Built |
-| Orchestrator | Plain-code state graph. Handles routing, retries, escalation and the cost budget | Planned |
-| Extraction agent | LLM step that returns exact quotes as structured JSON (Pydantic) | Planned |
-| Risk and summary agent | LLM step that rates rules R1 to R10 with a rationale and suggested action | Planned |
-| Verifier | Plain code that checks quotes exist in the source and ratings follow the playbook thresholds | Planned |
-| Report | Summary, per-rule table, missing or suspicious items, final verdict | Planned |
+| Loader and upload filter (`A_parsing`) | Checks the real file type, converts Office files to PDF, reads the pages | Built |
+| Parser & chunker (`B_chunking`) | Splits text into numbered clauses; flags and quarantines injection | Built |
+| Retrieval & extraction (`D_retrieval_and_extraction`) | Hybrid search (BM25 + vector, RRF) + self-check extractor (up to 3 retries) | Built |
+| API manager & 3-layer router (`G_api_and_model_routing`) | Rotates keys, fails over across distinct model lists per layer (`primary`, `judge_1`, `judge_2`) | Built |
+| Verifier & 3-layer agents (`H_verification_and_agents`) | Pydantic schemas, exact-quote & rulebook verifier, Primary + Judge 1 + Judge 2 escalation | Built |
+| Resumable pipeline & optimizer (`I_pipeline_and_optimization`) | Checkpointed stage graph, SHA-256 clause cache, selective judge escalation | Built |
+| Clause analysis & evaluation (`F_eval_week1`, `J_eval_week2_and_analysis`) | Retrieval metrics, expected-vs-predicted clause comparison, optimization benchmarks | Built |
+| Report & UI (`K_app`, Week 3 upload UI) | Admin dashboard built; user-facing upload UI & LangSmith planned for Week 3 | Partial |
 
 ---
 
@@ -351,18 +347,18 @@ The same task list is also kept in [ROADMAP.md](ROADMAP.md). Each week ends with
 - [x] API manager (key rotation, failover, resumable jobs) and admin dashboard
 - [x] Hardened upload filter (5 file families)
 
-### Week 2: Core agents (due 13 Dec)
+### Week 2: Core agents (done)
 
-- [ ] Pydantic schemas for clauses and ratings
-- [ ] Extraction agent: exact quotes for the 6 clause types (one clause end to end first)
-- [ ] Quote verifier: code check that every quote exists in the contract
-- [ ] Risk analysis: compare the 10 extracted chunks with the rule book, rate each Low, Medium or High with a reason
-- [ ] Summary: 1 to 2 sentences per clause, adding nothing the quote does not say
-- [ ] Final verdict categories (pass, pass with small risk, moderate risk, high risk)
-- [ ] Missing-clause handling with playbook defaults
-- [ ] Agent design: number of agents, framework, model size, offline or online
-- [ ] Automatic verification: at least 3 retries with a counter, and escalation when the retries disagree
-- [ ] Run on the 40 synthetic contracts and fix errors
+- [x] Pydantic schemas for clauses and ratings (`H_verification_and_agents/H1_schemas.py`)
+- [x] Extraction agent: exact quotes for the 6 clause types (`ExtractionAgent` in `H3_agents.py`)
+- [x] Quote verifier: code check that every quote exists in the contract (`H2_verify.py`)
+- [x] Risk analysis: compare the 10 extracted chunks with the rule book, rate each Low, Medium or High with a reason
+- [x] Summary: 1 to 2 sentences per clause, adding nothing the quote does not say
+- [x] Final verdict categories (pass, pass with small risk, moderate risk, high risk)
+- [x] Missing-clause handling with playbook defaults
+- [x] Agent design: 3-layer hierarchy (`Model -> Judge 1 -> Judge 2`) with independent fallback model lists per layer (`config/week2_models.json`, `G2_model_router.py`, `L_docs/L2_week2_notes.md`)
+- [x] Automatic verification: at least 3 retries with a counter, and escalation when retries/judges disagree
+- [x] Run expected-vs-predicted clause analysis & optimization across all 44 contracts (`440/440` clauses at `100.0%` rating accuracy and `0.0%` hallucination in `--local` mode; escalation reduced from `93.6%` to `25.7%`)
 
 ### Week 3: Safety, evaluation and release (due 20 Dec)
 
@@ -393,59 +389,42 @@ Small items still open from Week 1:
 
 ---
 
-## Project structure
+## Project structure (Segments `A_` → `M_`)
 
 ```
-CONTRACT_REVIEW_AGENT__/
+CONTRACT_REVIEW_AGENT_WEEK_ONE/
+├── A_parsing/                      # A1_security, A2_file_parser, A3_pdf_writer, A4_rebuild_sample_pdfs
+├── B_chunking/                     # B1_chunking, B2_ingest, B3_build_index
+├── C_rulebook/                     # C1_rulebook, C2_validate_rulebook, C3_make_questions
+├── D_retrieval_and_extraction/     # D1_retrieval, D2_extraction
+├── E_synthetic/                    # E1_synthetic_contracts, E2_make_synthetic
+├── F_eval_week1/                   # F1_score, F2_eval_retrieval, F3_gold_labels.json, F4_synthetic_gold.json
+├── G_api_and_model_routing/        # G1_api_manager/, G2_model_router, G3_manage_keys, G4_check_providers
+├── H_verification_and_agents/      # H1_schemas, H2_verify, H3_agents (Primary + Judge 1 + Judge 2)
+├── I_pipeline_and_optimization/    # I1_pipeline_week1, I2_pipeline_week2, I3_optimizer, I4_run_pipeline, I5_run_week1, I6_run_week2
+├── J_eval_week2_and_analysis/      # J1_clause_analysis, J2_analyze_clauses, J3_eval_week2
+├── K_app/                          # K1_admin_dashboard.py (Streamlit)
+├── L_docs/                         # L1_week1_notes.md, L2_week2_notes.md
+├── M_tests/                        # conftest.py, M01_fakes.py, M02..M13 pytest suites (183 tests)
 ├── config/
-│   ├── providers.example.json   # provider pools (copy to providers.json)
-│   └── .env.example
+│   ├── providers.example.json
+│   ├── providers.json
+│   ├── week2_models.example.json   # 3 distinct model fallback lists (primary, judge_1, judge_2)
+│   └── week2_models.json
 ├── data/
-│   ├── contracts/
-│   │   ├── pdf/                 # the 4 test contracts (P1, P2, N1, N2)
-│   │   └── synthetic/           # 40 generated contracts
-│   ├── rulebook/
-│   │   └── rulebook.json        # playbook as JSON
-│   ├── questions/
-│   │   └── questions.json       # 10 questions, one per rule
-│   └── playbook_v1.pdf
-├── src/
-│   ├── file_parser.py           # safe text extraction, 5 file families   (built)
-│   ├── security.py              # upload filter and safety checks          (built)
-│   ├── chunking.py              # splits text into numbered clauses        (built)
-│   ├── rulebook.py              # rule book loader + deterministic rating  (built)
-│   ├── ingest.py                # chunk records, injection quarantine      (built)
-│   ├── retrieval.py             # BM25, vector, hybrid (RRF), embeddings   (built)
-│   ├── synthetic_contracts.py   # 20 positive + 20 negative generator      (built)
-│   ├── extraction.py            # one chunk per rule, validate, rerank     (built)
-│   ├── pipeline.py              # resumable stages                         (built)
-│   ├── api_manager/             # failover system                          (built)
-│   ├── schemas.py               # Pydantic models                          (planned)
-│   ├── agents.py                # extraction, risk and summary, critic     (planned)
-│   ├── verify.py                # quote and rating checks                  (planned)
-│   ├── graph.py                 # orchestrator                             (planned)
-│   └── tests/                   # pytest tests
-├── app/
-│   └── admin_dashboard.py       # Streamlit admin dashboard                (built)
-├── scripts/
-│   ├── run_week1.py             # runs the whole Week 1 check
-│   ├── run_pipeline.py          # run the pipeline on one contract
-│   ├── validate_rulebook.py
-│   ├── make_questions.py
-│   ├── make_synthetic.py
-│   ├── manage_keys.py
-│   └── check_providers.py
-├── eval/
-│   ├── gold_labels.json         # expected ratings with quote evidence     (built)
-│   ├── synthetic_gold.json      # labels for the 40 synthetic contracts    (built)
-│   ├── eval_retrieval.py        # Recall@k, Precision@k, MRR               (built)
-│   └── score.py                 # accuracy, hallucinated quotes, injection (built)
+│   ├── contracts/pdf/              # P1, P2, N1, N2
+│   ├── contracts/synthetic/        # S01..S40
+│   ├── index/chunks.jsonl
+│   ├── playbook/playbook_v1.pdf
+│   ├── questions/questions.json
+│   └── rulebook/rulebook.json
 ├── reports/
-│   └── retrieval_results.json
-├── docs/
-│   └── NOTES.md                 # choices to justify
-├── notebooks/                   # demo notebooks
+│   ├── retrieval_results.json
+│   ├── clause_expected_vs_predicted.json
+│   ├── clause_expected_vs_predicted.md
+│   └── week2_eval_results.json
 ├── requirements.txt
+├── pytest.ini
 └── README.md
 ```
 
@@ -456,19 +435,23 @@ pip install -r requirements.txt
 # also install Tesseract (for images) and LibreOffice (for DOC/PPT) on the machine
 
 # run the whole Week 1 check: rule book, questions, 40 contracts, index, metrics, tests
-python scripts/run_week1.py
+python I_pipeline_and_optimization/I5_run_week1.py
+
+# run the whole Week 2 check: clause expected-vs-predicted analysis, optimization benchmark, tests
+python I_pipeline_and_optimization/I6_run_week2.py          # --live to use configured LLM APIs
 
 # run the pipeline on one contract, using local providers only
-python scripts/run_pipeline.py data/contracts/synthetic/S04_marketing.pdf --local
+python I_pipeline_and_optimization/I4_run_pipeline.py data/contracts/synthetic/S04_marketing.pdf --local
 
-# check the scorer and gold labels (should print 100%)
-python eval/score.py --self-test --contracts data/contracts/pdf
+# check providers and run admin dashboard
+python G_api_and_model_routing/G4_check_providers.py
+streamlit run K_app/K1_admin_dashboard.py --server.address 127.0.0.1
 
-# run the tests
+# run all 183 tests
 pytest
 ```
 
-To use cloud providers, follow **Setting up keys** in the API manager section. Full setup for the LLM agents will be added in Week 2.
+To use cloud providers, configure `.env` or the encrypted vault (`python G_api_and_model_routing/G3_manage_keys.py init`) and customize model fallback lists in `config/week2_models.json`.
 
 ## Known limits
 

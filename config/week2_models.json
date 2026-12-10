@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "failure_threshold": 2,
+    "circuit_base_cooldown": 30,
+    "circuit_max_cooldown": 900,
+    "monitor_interval": 20,
+    "max_inline_wait": 5
+  },
+  "layers": {
+    "primary": {
+      "description": "Layer 1: Fast, cost-efficient worker models for exact quote extraction, risk classification, and 1-2 sentence summaries.",
+      "models": [
+        {
+          "name": "primary_groq_llama8b",
+          "type": "openai_compatible",
+          "priority": 1,
+          "keys_env": ["GROQ_API_KEYS"],
+          "limits": {"rpm": 30, "rpd": 14400},
+          "options": {
+            "base_url": "https://api.groq.com/openai/v1",
+            "chat_model": "llama-3.1-8b-instant"
+          }
+        },
+        {
+          "name": "primary_gemini_flash_lite",
+          "type": "gemini",
+          "priority": 2,
+          "keys_env": ["GEMINI_API_KEYS"],
+          "limits": {"rpm": 15, "rpd": 1000},
+          "options": {
+            "chat_model": "gemini-2.0-flash-lite"
+          }
+        },
+        {
+          "name": "primary_openai_4_1_mini",
+          "type": "openai_compatible",
+          "priority": 3,
+          "keys_env": ["OPENAI_API_KEYS"],
+          "options": {
+            "chat_model": "gpt-4.1-mini"
+          }
+        },
+        {
+          "name": "primary_anthropic_haiku",
+          "type": "anthropic",
+          "priority": 4,
+          "keys_env": ["ANTHROPIC_API_KEYS"],
+          "options": {
+            "chat_model": "claude-3-5-haiku-latest"
+          }
+        },
+        {
+          "name": "primary_ollama_llama8b",
+          "type": "ollama",
+          "priority": 90,
+          "timeout": 120,
+          "options": {
+            "chat_model": "llama3.1:8b"
+          }
+        }
+      ]
+    },
+    "judge_1": {
+      "description": "Layer 2 (1st Judge): One model version/tier higher than Layer 1. Audits Layer 1 quotes, facts, ratings, and summaries.",
+      "models": [
+        {
+          "name": "judge1_groq_llama70b",
+          "type": "openai_compatible",
+          "priority": 1,
+          "keys_env": ["GROQ_API_KEYS"],
+          "limits": {"rpm": 25, "rpd": 14000},
+          "options": {
+            "base_url": "https://api.groq.com/openai/v1",
+            "chat_model": "llama-3.3-70b-versatile"
+          }
+        },
+        {
+          "name": "judge1_gemini_2_5_flash",
+          "type": "gemini",
+          "priority": 2,
+          "keys_env": ["GEMINI_API_KEYS"],
+          "limits": {"rpm": 10, "rpd": 250},
+          "options": {
+            "chat_model": "gemini-2.5-flash"
+          }
+        },
+        {
+          "name": "judge1_openai_4_1",
+          "type": "openai_compatible",
+          "priority": 3,
+          "keys_env": ["OPENAI_API_KEYS"],
+          "options": {
+            "chat_model": "gpt-4.1"
+          }
+        },
+        {
+          "name": "judge1_anthropic_sonnet4",
+          "type": "anthropic",
+          "priority": 4,
+          "keys_env": ["ANTHROPIC_API_KEYS"],
+          "options": {
+            "chat_model": "claude-sonnet-4-20250514"
+          }
+        },
+        {
+          "name": "judge1_ollama_qwen14b",
+          "type": "ollama",
+          "priority": 90,
+          "timeout": 150,
+          "options": {
+            "chat_model": "qwen2.5:14b"
+          }
+        }
+      ]
+    },
+    "judge_2": {
+      "description": "Layer 3 (2nd Judge / Supreme Judge): Highest model version/tier above Judge 1. Resolves disagreements, retry escalations, High-risk clauses, and prompt-injection checks.",
+      "models": [
+        {
+          "name": "judge2_anthropic_opus4",
+          "type": "anthropic",
+          "priority": 1,
+          "keys_env": ["ANTHROPIC_API_KEYS"],
+          "options": {
+            "chat_model": "claude-opus-4-1-20250805"
+          }
+        },
+        {
+          "name": "judge2_gemini_2_5_pro",
+          "type": "gemini",
+          "priority": 2,
+          "keys_env": ["GEMINI_API_KEYS"],
+          "limits": {"rpm": 5, "rpd": 100},
+          "options": {
+            "chat_model": "gemini-2.5-pro"
+          }
+        },
+        {
+          "name": "judge2_openai_o3",
+          "type": "openai_compatible",
+          "priority": 3,
+          "keys_env": ["OPENAI_API_KEYS"],
+          "options": {
+            "chat_model": "o3"
+          }
+        },
+        {
+          "name": "judge2_groq_gpt_oss_120b",
+          "type": "openai_compatible",
+          "priority": 4,
+          "keys_env": ["GROQ_API_KEYS"],
+          "limits": {"rpm": 20, "rpd": 1000},
+          "options": {
+            "base_url": "https://api.groq.com/openai/v1",
+            "chat_model": "openai/gpt-oss-120b"
+          }
+        },
+        {
+          "name": "judge2_ollama_qwen32b",
+          "type": "ollama",
+          "priority": 90,
+          "timeout": 180,
+          "options": {
+            "chat_model": "qwen2.5:32b"
+          }
+        }
+      ]
+    }
+  }
+}

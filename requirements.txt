@@ -8,6 +8,8 @@ numpy
 scikit-learn
 reportlab
 requests
+# Week 2 schemas & structured LLM outputs
+pydantic>=2.0
 # key vault + admin dashboard
 cryptography
 streamlit
